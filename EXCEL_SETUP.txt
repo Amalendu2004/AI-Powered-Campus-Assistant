@@ -1,0 +1,35 @@
+AI CAMPUS ASSISTANT - EXCEL SUPPORT UPDATE
+
+What changed:
+- Excel upload support for .xlsx and .xls files.
+- Reads all non-empty worksheets as rows and columns.
+- Answers direct questions about a person's email, address, admission date, department, phone, or roll number without returning the whole workbook.
+- Supports simple department-filter queries.
+- Keeps existing PDF, DOCX, TXT, CSV, and image upload behavior.
+
+Setup on Windows (VS Code):
+1. Extract this ZIP into a new folder.
+2. Open that folder in VS Code.
+3. Open Terminal > New Terminal. If using Command Prompt, activate your existing environment:
+   venv\\Scripts\\activate.bat
+4. Install/update dependencies:
+   python -m pip install -r requirements.txt
+5. Run the app:
+   python app.py
+6. Open http://127.0.0.1:5000 in your browser.
+
+Excel format:
+- Put column headings in the first row.
+- Use clear headers such as Student Name, Faculty Name, Email ID, Address, Date of Admission, Department.
+- Keep one person per row.
+- Save as .xlsx or .xls.
+
+Example questions:
+- What is Rahul Sharma's email address?
+- When was Rahul Sharma admitted?
+- What is Dr. Amit Kumar's department?
+- Show faculty in CSE department.
+
+Important:
+- Use only synthetic/sample data while testing. Student/faculty files can contain personal information; do not expose them to unauthorized users.
+- The current application is a local document lookup tool, not a secure multi-user student information system. Add authentication/authorization before real institutional use.

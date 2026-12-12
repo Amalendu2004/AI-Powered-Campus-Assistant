@@ -1,0 +1,301 @@
+query_id,query,intent
+Q0001,Where is the Project Expo?,events
+Q0002,Tell me about upcoming exams.,exam
+Q0003,Show upcoming campus events.,events
+Q0004,Which department am I in?,student_info
+Q0005,What is the cafeteria closing time?,facilities
+Q0006,Show my timetable.,timetable
+Q0007,Where is the Cyber Security Awareness?,events
+Q0008,What is the cafeteria closing time?,facilities
+Q0009,What is my class today?,timetable
+Q0010,What events are happening this month?,events
+Q0011,What exams are coming up?,exam
+Q0012,What exams are coming up?,exam
+Q0013,Where is the placement cell?,facilities
+Q0014,Show upcoming campus events.,events
+Q0015,What events are happening this month?,events
+Q0016,Where is the Cyber Security class?,timetable
+Q0017,Where is the Alumni Talk?,events
+Q0018,When is my Data Structures exam?,exam
+Q0019,What are the library timings?,facilities
+Q0020,Which department am I in?,student_info
+Q0021,Where will the Computer Networks exam be held?,exam
+Q0022,Where will the Web Technology exam be held?,exam
+Q0023,What exams are coming up?,exam
+Q0024,Where will the Machine Learning exam be held?,exam
+Q0025,What exams are coming up?,exam
+Q0026,What are the library timings?,facilities
+Q0027,Who teaches Internet of Things?,faculty
+Q0028,Where is the Cloud Computing class?,timetable
+Q0029,Show my timetable.,timetable
+Q0030,Show upcoming campus events.,events
+Q0031,Show my timetable.,timetable
+Q0032,Where is the Cloud Computing Seminar?,events
+Q0033,Which department am I in?,student_info
+Q0034,Show my timetable.,timetable
+Q0035,Tell me about upcoming exams.,exam
+Q0036,What exams are coming up?,exam
+Q0037,What is the email of my CSE professor?,faculty
+Q0038,Where is the placement cell?,facilities
+Q0039,When is my next Operating Systems class?,timetable
+Q0040,Where is the medical center?,facilities
+Q0041,When is my VLSI Design exam?,exam
+Q0042,Tell me about upcoming exams.,exam
+Q0043,What is my class today?,timetable
+Q0044,Where will the Artificial Intelligence exam be held?,exam
+Q0045,Who teaches Algorithms?,faculty
+Q0046,What semester am I in?,student_info
+Q0047,When is my Web Technology exam?,exam
+Q0048,What exams are coming up?,exam
+Q0049,What semester am I in?,student_info
+Q0050,When is my Computer Networks exam?,exam
+Q0051,Where will the Computer Graphics exam be held?,exam
+Q0052,What are the library timings?,facilities
+Q0053,Where is the medical center?,facilities
+Q0054,When is my Computer Graphics exam?,exam
+Q0055,Which department am I in?,student_info
+Q0056,Who teaches Software Engineering?,faculty
+Q0057,What exams are coming up?,exam
+Q0058,Where is the medical center?,facilities
+Q0059,What is the email of my CSE professor?,faculty
+Q0060,What is my class today?,timetable
+Q0061,Show my timetable.,timetable
+Q0062,Tell me about upcoming exams.,exam
+Q0063,Where is the Cyber Security Awareness?,events
+Q0064,When is the next hackathon?,events
+Q0065,Which department am I in?,student_info
+Q0066,Who teaches Artificial Intelligence?,faculty
+Q0067,When is my next Data Mining class?,timetable
+Q0068,What events are happening this month?,events
+Q0069,Who teaches Embedded Systems?,faculty
+Q0070,Where is the Cultural Fest?,events
+Q0071,What are the library timings?,facilities
+Q0072,What events are happening this month?,events
+Q0073,Where is the placement cell?,facilities
+Q0074,What semester am I in?,student_info
+Q0075,Which department am I in?,student_info
+Q0076,Show upcoming campus events.,events
+Q0077,When is the next hackathon?,events
+Q0078,Tell me about upcoming exams.,exam
+Q0079,What is the cafeteria closing time?,facilities
+Q0080,Where is the medical center?,facilities
+Q0081,What is the cafeteria closing time?,facilities
+Q0082,When is my Algorithms exam?,exam
+Q0083,Where is the Entrepreneurship Bootcamp?,events
+Q0084,What semester am I in?,student_info
+Q0085,Where is the Web Technology class?,timetable
+Q0086,Where is the Cultural Fest?,events
+Q0087,Where is the Coding Contest?,events
+Q0088,What events are happening this month?,events
+Q0089,Where is the medical center?,facilities
+Q0090,What is the cafeteria closing time?,facilities
+Q0091,What are the library timings?,facilities
+Q0092,Tell me about upcoming exams.,exam
+Q0093,When is my Computer Networks exam?,exam
+Q0094,What is my class today?,timetable
+Q0095,What exams are coming up?,exam
+Q0096,Where is the Cloud Computing class?,timetable
+Q0097,Where is the medical center?,facilities
+Q0098,Where is the Signal Processing class?,timetable
+Q0099,Show my timetable.,timetable
+Q0100,What is my class today?,timetable
+Q0101,Tell me about upcoming exams.,exam
+Q0102,Who teaches Computer Graphics?,faculty
+Q0103,What is the email of my IT professor?,faculty
+Q0104,Where is the medical center?,facilities
+Q0105,What exams are coming up?,exam
+Q0106,What is the cafeteria closing time?,facilities
+Q0107,What is the email of my IT professor?,faculty
+Q0108,When is my Computer Networks exam?,exam
+Q0109,What are the library timings?,facilities
+Q0110,Where is the Cyber Security Awareness?,events
+Q0111,What is the cafeteria closing time?,facilities
+Q0112,What events are happening this month?,events
+Q0113,What is the email of my ECE professor?,faculty
+Q0114,When is my Internet of Things exam?,exam
+Q0115,What is the cafeteria closing time?,facilities
+Q0116,Which department am I in?,student_info
+Q0117,Show upcoming campus events.,events
+Q0118,What are the library timings?,facilities
+Q0119,What exams are coming up?,exam
+Q0120,What is the cafeteria closing time?,facilities
+Q0121,Where is the placement cell?,facilities
+Q0122,When is the next hackathon?,events
+Q0123,Tell me about upcoming exams.,exam
+Q0124,What is the email of my ECE professor?,faculty
+Q0125,Show my timetable.,timetable
+Q0126,Show my timetable.,timetable
+Q0127,When is the next hackathon?,events
+Q0128,Where is the placement cell?,facilities
+Q0129,What semester am I in?,student_info
+Q0130,What is my class today?,timetable
+Q0131,Where will the Software Engineering exam be held?,exam
+Q0132,Show upcoming campus events.,events
+Q0133,What exams are coming up?,exam
+Q0134,Where is the medical center?,facilities
+Q0135,What exams are coming up?,exam
+Q0136,Where is the placement cell?,facilities
+Q0137,Tell me about upcoming exams.,exam
+Q0138,What semester am I in?,student_info
+Q0139,What events are happening this month?,events
+Q0140,Show upcoming campus events.,events
+Q0141,Where is the placement cell?,facilities
+Q0142,Where is the Computer Networks class?,timetable
+Q0143,When is the next hackathon?,events
+Q0144,What is the cafeteria closing time?,facilities
+Q0145,What events are happening this month?,events
+Q0146,Show my timetable.,timetable
+Q0147,What is my class today?,timetable
+Q0148,Show upcoming campus events.,events
+Q0149,Who teaches Digital Communication?,faculty
+Q0150,What is the email of my IT professor?,faculty
+Q0151,What is my class today?,timetable
+Q0152,What is the email of my IT professor?,faculty
+Q0153,Where will the Computer Networks exam be held?,exam
+Q0154,When is the next hackathon?,events
+Q0155,Show my timetable.,timetable
+Q0156,When is my next Database Management Systems class?,timetable
+Q0157,What is the email of my IT professor?,faculty
+Q0158,Where is the medical center?,facilities
+Q0159,Show my timetable.,timetable
+Q0160,What events are happening this month?,events
+Q0161,What is my class today?,timetable
+Q0162,What exams are coming up?,exam
+Q0163,What is the cafeteria closing time?,facilities
+Q0164,When is my next Distributed Systems class?,timetable
+Q0165,Who teaches Cloud Computing?,faculty
+Q0166,Where will the Data Structures exam be held?,exam
+Q0167,When is the next hackathon?,events
+Q0168,When is my Data Structures exam?,exam
+Q0169,When is my next Internet of Things class?,timetable
+Q0170,Show upcoming campus events.,events
+Q0171,What events are happening this month?,events
+Q0172,When is the next hackathon?,events
+Q0173,When is my next Web Technology class?,timetable
+Q0174,Where will the Mobile Computing exam be held?,exam
+Q0175,Where is the placement cell?,facilities
+Q0176,When is my Algorithms exam?,exam
+Q0177,Which department am I in?,student_info
+Q0178,What exams are coming up?,exam
+Q0179,Which department am I in?,student_info
+Q0180,Show my timetable.,timetable
+Q0181,What is the email of my ECE professor?,faculty
+Q0182,Where is the Cyber Security class?,timetable
+Q0183,Show my timetable.,timetable
+Q0184,What semester am I in?,student_info
+Q0185,When is my next Data Mining class?,timetable
+Q0186,What is the email of my ECE professor?,faculty
+Q0187,Who teaches Digital Communication?,faculty
+Q0188,What exams are coming up?,exam
+Q0189,What are the library timings?,facilities
+Q0190,What is the cafeteria closing time?,facilities
+Q0191,What is my class today?,timetable
+Q0192,What are the library timings?,facilities
+Q0193,What events are happening this month?,events
+Q0194,Show my timetable.,timetable
+Q0195,Show upcoming campus events.,events
+Q0196,Show my timetable.,timetable
+Q0197,When is my Machine Learning exam?,exam
+Q0198,Where is the Cyber Security Awareness?,events
+Q0199,What events are happening this month?,events
+Q0200,What semester am I in?,student_info
+Q0201,Show upcoming campus events.,events
+Q0202,Tell me about upcoming exams.,exam
+Q0203,When is the next hackathon?,events
+Q0204,Show upcoming campus events.,events
+Q0205,What is my class today?,timetable
+Q0206,Tell me about upcoming exams.,exam
+Q0207,When is my Computer Graphics exam?,exam
+Q0208,What semester am I in?,student_info
+Q0209,What semester am I in?,student_info
+Q0210,Where is the Operating Systems class?,timetable
+Q0211,Where is the medical center?,facilities
+Q0212,Show my timetable.,timetable
+Q0213,What is the email of my CSE professor?,faculty
+Q0214,Where is the Entrepreneurship Bootcamp?,events
+Q0215,Where is the Hackathon?,events
+Q0216,Tell me about upcoming exams.,exam
+Q0217,When is my next Cloud Computing class?,timetable
+Q0218,When is my Cyber Security exam?,exam
+Q0219,Where will the Computer Graphics exam be held?,exam
+Q0220,Where will the Software Engineering exam be held?,exam
+Q0221,Which department am I in?,student_info
+Q0222,Where is the medical center?,facilities
+Q0223,Tell me about upcoming exams.,exam
+Q0224,Which department am I in?,student_info
+Q0225,What are the library timings?,facilities
+Q0226,Where is the Algorithms class?,timetable
+Q0227,Where will the Computer Networks exam be held?,exam
+Q0228,Where is the Signal Processing class?,timetable
+Q0229,When is my next Cloud Computing class?,timetable
+Q0230,Where is the placement cell?,facilities
+Q0231,When is my next Distributed Systems class?,timetable
+Q0232,What events are happening this month?,events
+Q0233,Where is the Cloud Computing class?,timetable
+Q0234,Where is the Data Mining class?,timetable
+Q0235,Who teaches Software Engineering?,faculty
+Q0236,What exams are coming up?,exam
+Q0237,Where will the Operating Systems exam be held?,exam
+Q0238,What exams are coming up?,exam
+Q0239,When is my Cyber Security exam?,exam
+Q0240,Show upcoming campus events.,events
+Q0241,Who teaches VLSI Design?,faculty
+Q0242,Which department am I in?,student_info
+Q0243,What is the cafeteria closing time?,facilities
+Q0244,Where is the placement cell?,facilities
+Q0245,When is my Algorithms exam?,exam
+Q0246,Show upcoming campus events.,events
+Q0247,Where is the AI Workshop?,events
+Q0248,Show upcoming campus events.,events
+Q0249,What are the library timings?,facilities
+Q0250,Show upcoming campus events.,events
+Q0251,What are the library timings?,facilities
+Q0252,Where is the placement cell?,facilities
+Q0253,Where is the Career Seminar?,events
+Q0254,Which department am I in?,student_info
+Q0255,Where is the medical center?,facilities
+Q0256,What events are happening this month?,events
+Q0257,What is the cafeteria closing time?,facilities
+Q0258,When is my next Digital Communication class?,timetable
+Q0259,What is my class today?,timetable
+Q0260,When is the next hackathon?,events
+Q0261,What exams are coming up?,exam
+Q0262,Where is the Project Expo?,events
+Q0263,What events are happening this month?,events
+Q0264,Tell me about upcoming exams.,exam
+Q0265,Which department am I in?,student_info
+Q0266,When is my next VLSI Design class?,timetable
+Q0267,What is the email of my ECE professor?,faculty
+Q0268,What are the library timings?,facilities
+Q0269,What exams are coming up?,exam
+Q0270,When is the next hackathon?,events
+Q0271,Where is the medical center?,facilities
+Q0272,Where will the Computer Graphics exam be held?,exam
+Q0273,Where is the Cyber Security Awareness?,events
+Q0274,When is my Database Management Systems exam?,exam
+Q0275,Which department am I in?,student_info
+Q0276,Who teaches Digital Communication?,faculty
+Q0277,When is the next hackathon?,events
+Q0278,Which department am I in?,student_info
+Q0279,When is my next Embedded Systems class?,timetable
+Q0280,Where is the Cloud Computing Seminar?,events
+Q0281,Where is the placement cell?,facilities
+Q0282,Who teaches Cyber Security?,faculty
+Q0283,What exams are coming up?,exam
+Q0284,What semester am I in?,student_info
+Q0285,Where is the medical center?,facilities
+Q0286,Tell me about upcoming exams.,exam
+Q0287,Show upcoming campus events.,events
+Q0288,Where is the Placement Training?,events
+Q0289,What exams are coming up?,exam
+Q0290,Where is the medical center?,facilities
+Q0291,What semester am I in?,student_info
+Q0292,Where is the Artificial Intelligence class?,timetable
+Q0293,When is the next hackathon?,events
+Q0294,What is the email of my IT professor?,faculty
+Q0295,Where is the Data Structures class?,timetable
+Q0296,When is my next Web Technology class?,timetable
+Q0297,What events are happening this month?,events
+Q0298,Tell me about upcoming exams.,exam
+Q0299,What is the email of my IT professor?,faculty
+Q0300,Show my timetable.,timetable

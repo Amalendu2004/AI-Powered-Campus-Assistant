@@ -1,0 +1,578 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f4ee">
+  <title>Campus Query Desk</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f5f4ee;
+      --surface: #fffefa;
+      --ink: #202b27;
+      --muted: #727b74;
+      --line: #dedfd6;
+      --green: #245844;
+      --green-deep: #173d30;
+      --green-soft: #e6eee7;
+      --coral: #d4775c;
+      --gold: #d7b35b;
+      --shadow: 0 18px 50px rgba(30, 53, 42, .08);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at 4% 0%, rgba(215, 179, 91, .13), transparent 28rem),
+        linear-gradient(135deg, #f5f4ee 0%, #f1f2eb 58%, #f7f3ec 100%);
+      font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+    }
+
+    button, textarea { font: inherit; }
+    button { color: inherit; }
+
+    .topbar {
+      height: 76px;
+      padding: 0 clamp(20px, 6vw, 92px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(32, 43, 39, .1);
+    }
+
+    .brand { display: flex; align-items: center; gap: 12px; }
+
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      display: grid;
+      place-items: center;
+      color: #fffefa;
+      background: var(--green);
+      border-radius: 10px 10px 10px 3px;
+      font-family: Georgia, serif;
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .brand-name { font-size: 15px; font-weight: 700; letter-spacing: .02em; }
+
+    .local-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: #56645c;
+      font-size: 12px;
+    }
+
+    .status-dot { width: 8px; height: 8px; border-radius: 50%; background: #5a9b70; }
+
+    main {
+      width: min(1160px, calc(100% - 40px));
+      margin: 0 auto;
+      padding: clamp(48px, 8vh, 88px) 0 64px;
+    }
+
+    .intro { margin-bottom: 38px; animation: enter .45s ease-out both; }
+
+    .eyebrow {
+      margin: 0 0 14px;
+      color: var(--coral);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .17em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(38px, 5vw, 58px);
+      font-weight: 400;
+      line-height: 1.08;
+    }
+
+    .intro-copy { margin: 14px 0 0; color: var(--muted); font-size: 15px; line-height: 1.6; }
+
+    .workspace {
+      max-width: 760px;
+    }
+
+    .panel {
+      min-width: 0;
+      padding: 28px;
+      background: var(--surface);
+      border: 1px solid rgba(32, 43, 39, .09);
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+      animation: enter .5s ease-out both;
+    }
+
+    .query-panel.is-dragging {
+      border-color: #6f9a7d;
+      box-shadow: 0 0 0 4px rgba(60, 116, 81, .12), var(--shadow);
+      background: #fbfdf8;
+    }
+
+    .panel-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 22px;
+    }
+
+    h2 { margin: 0; font-size: 14px; font-weight: 800; }
+
+    .step-label {
+      color: #8a918b;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .query-box {
+      width: 100%;
+      min-height: 160px;
+      padding: 17px 18px;
+      resize: vertical;
+      color: var(--ink);
+      background: #fbfbf7;
+      border: 1px solid #dfe2d9;
+      border-radius: 5px;
+      outline: none;
+      font-size: 16px;
+      line-height: 1.55;
+      transition: border-color .18s, box-shadow .18s, background .18s;
+    }
+
+    .query-box:focus { background: #fff; border-color: #6f9a7d; box-shadow: 0 0 0 3px rgba(60, 116, 81, .12); }
+    .query-box::placeholder { color: #9ba19a; }
+
+    .input-foot {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 9px 1px 18px;
+      color: #929990;
+      font-size: 11px;
+    }
+
+    .actions { display: flex; gap: 10px; }
+
+    .primary-button, .clear-button {
+      min-height: 44px;
+      border: 0;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: transform .15s, background .15s, box-shadow .15s;
+    }
+
+    .primary-button {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      color: white;
+      background: var(--green);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .primary-button:hover { background: var(--green-deep); box-shadow: 0 6px 16px rgba(36, 88, 68, .18); transform: translateY(-1px); }
+    .primary-button:active, .clear-button:active { transform: translateY(1px); }
+    .primary-button:disabled { cursor: wait; opacity: .7; transform: none; }
+
+    .clear-button {
+      padding: 0 16px;
+      color: #647067;
+      background: #f1f2ec;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .clear-button:hover { background: #e7eae1; }
+
+    .attach-button {
+      width: 44px;
+      min-width: 44px;
+      display: grid;
+      place-items: center;
+      color: var(--green);
+      background: #f1f2ec;
+      border: 0;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: background .15s, color .15s;
+    }
+
+    .attach-button:hover { color: var(--green-deep); background: var(--green-soft); }
+    .attach-button svg { width: 18px; height: 18px; }
+
+    .attachment-list { display: grid; gap: 8px; margin-top: 12px; }
+
+    .attachment-row {
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px;
+      background: #f7f8f3;
+      border: 1px solid #e6e9e0;
+      border-radius: 4px;
+    }
+
+    .attachment-preview, .attachment-type {
+      width: 36px;
+      height: 40px;
+      flex: 0 0 36px;
+      display: grid;
+      place-items: center;
+      object-fit: cover;
+      color: var(--green);
+      background: var(--green-soft);
+      border-radius: 3px;
+      font-size: 8px;
+      font-weight: 800;
+    }
+
+    .attachment-info { min-width: 0; flex: 1; }
+    .attachment-name { overflow: hidden; color: #35443a; font-size: 11px; text-overflow: ellipsis; white-space: nowrap; }
+    .attachment-size { margin-top: 4px; color: #8b938c; font-size: 10px; }
+
+    .attachment-remove {
+      width: 30px;
+      height: 30px;
+      flex: 0 0 30px;
+      color: #7c867d;
+      background: transparent;
+      border: 0;
+      border-radius: 3px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    .attachment-remove:hover { color: #9e4938; background: #f7eae5; }
+    .attachment-note { margin: 9px 1px 0; color: #969c94; font-size: 10px; line-height: 1.5; }
+
+    .result-content {
+      display: none;
+      max-width: 68ch;
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+    }
+
+    .result-content.visible { display: grid; gap: 23px; }
+
+    .conversation-turn {
+      padding-left: 15px;
+      border-left: 2px solid #d8e4d9;
+      animation: enter .3s ease-out both;
+    }
+
+    .turn-question, .turn-answer { margin: 0; color: #35443a; font-size: 14px; line-height: 1.65; overflow-wrap: anywhere; }
+    .turn-answer { color: #68736b; }
+    .turn-answer { white-space: pre-line; }
+
+    .turn-label {
+      display: block;
+      margin-bottom: 5px;
+      color: #899189;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: .11em;
+      text-transform: uppercase;
+    }
+
+    .turn-answer-block { margin-top: 13px; }
+    .turn-files { margin: 9px 0 0; color: #899189; font-size: 10px; line-height: 1.5; }
+
+    .footer-note { margin: 25px 2px 0; color: #969c94; font-size: 10px; }
+
+    @keyframes enter {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 780px) {
+      .topbar { height: 66px; padding: 0 20px; }
+      main { padding-top: 48px; }
+    }
+
+    @media (max-width: 480px) {
+      main { width: min(100% - 28px, 520px); padding-top: 38px; }
+      .panel { padding: 21px 18px; }
+      .intro { margin-bottom: 26px; }
+      .intro-copy { font-size: 13px; }
+      .local-status { font-size: 0; gap: 0; }
+      .local-status .status-dot { width: 9px; height: 9px; }
+      .query-box { min-height: 135px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand" aria-label="Campus Query Desk">
+      <div class="brand-mark" aria-hidden="true">C</div>
+      <div class="brand-name">Campus Query Desk</div>
+    </div>
+    <div class="local-status"><span class="status-dot" aria-hidden="true"></span> Runs locally</div>
+  </header>
+
+  <main>
+    <section class="intro" aria-labelledby="page-title">
+      <p class="eyebrow">Campus virtual assistant</p>
+      <h1 id="page-title">Ask campus.<br>Get direction.</h1>
+      <p class="intro-copy">Ask a student question and get a quick answer.</p>
+    </section>
+
+    <section class="workspace" aria-label="Campus virtual assistant">
+      <div class="panel query-panel">
+        <div class="panel-heading">
+          <h2>Your query</h2>
+          <span class="step-label">01 / Ask</span>
+        </div>
+        <form id="query-form">
+          <label class="field-label" for="query-input">What would you like to know?</label>
+          <textarea class="query-box" id="query-input" maxlength="400" placeholder="For example, when is my next exam?" aria-describedby="input-hint"></textarea>
+          <div class="input-foot">
+            <span id="input-hint">Press Ctrl + Enter to send</span>
+            <span id="character-count">0 / 400</span>
+          </div>
+          <div class="actions">
+            <button class="primary-button" type="submit">Send query <span aria-hidden="true">&#8594;</span></button>
+            <button class="attach-button" type="button" id="attach-button" aria-label="Attach images or documents" title="Attach images or documents">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.4 11.1-8.5 8.5a5.5 5.5 0 0 1-7.8-7.8l9.2-9.2a3.7 3.7 0 0 1 5.2 5.2l-9.2 9.2a1.8 1.8 0 0 1-2.6-2.6l8.5-8.5"/></svg>
+            </button>
+            <button class="clear-button" type="button" id="clear-button">Clear</button>
+          </div>
+          <input id="file-input" type="file" accept=".pdf,.png,.jpg,.jpeg,.webp,.gif,.txt,.docx,.csv,.xlsx,application/pdf,image/*,text/plain" multiple hidden>
+          <div class="attachment-list" id="attachment-list" aria-live="polite"></div>
+          <p class="attachment-note" id="attachment-note" aria-live="polite">Drop a PDF, image, TXT, DOCX, CSV, or XLSX here. Files are processed locally.</p>
+        </form>
+        <div class="result-content" id="result-content" aria-live="polite" aria-atomic="true">
+          <p class="answer-copy" id="answer-copy"></p>
+        </div>
+      </div>
+    </section>
+    <p class="footer-note">Your query and files are processed by the local app on this device, not sent to an external server.</p>
+  </main>
+
+  <script>
+    const queryInput = document.querySelector("#query-input");
+    const queryForm = document.querySelector("#query-form");
+    const characterCount = document.querySelector("#character-count");
+    const resultContent = document.querySelector("#result-content");
+    const queryPanel = document.querySelector(".query-panel");
+    const fileInput = document.querySelector("#file-input");
+    const attachmentList = document.querySelector("#attachment-list");
+    const attachments = new Map();
+    let nextAttachmentId = 0;
+
+    function appendConversationTurn(query, answer, attachedFiles) {
+      const turn = document.createElement("article");
+      turn.className = "conversation-turn";
+
+      const questionLabel = document.createElement("span");
+      questionLabel.className = "turn-label";
+      questionLabel.textContent = "You";
+      const question = document.createElement("p");
+      question.className = "turn-question";
+      question.textContent = query || "I attached a file";
+      turn.append(questionLabel, question);
+
+      if (attachedFiles.length > 0) {
+        const fileNames = document.createElement("p");
+        fileNames.className = "turn-files";
+        fileNames.textContent = `Attached: ${attachedFiles.map((file) => file.name).join(", ")}`;
+        turn.append(fileNames);
+      }
+
+      const answerBlock = document.createElement("div");
+      answerBlock.className = "turn-answer-block";
+      const answerLabel = document.createElement("span");
+      answerLabel.className = "turn-label";
+      answerLabel.textContent = "Campus assistant";
+      const answerText = document.createElement("p");
+      answerText.className = "turn-answer";
+      answerText.textContent = answer;
+      answerBlock.append(answerLabel, answerText);
+      turn.append(answerBlock);
+
+      resultContent.append(turn);
+      resultContent.classList.add("visible");
+      turn.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    function addFiles(files) {
+      const supported = /\.(pdf|png|jpe?g|webp|gif|txt|docx|csv|xlsx)$/i;
+      const rejected = [];
+      for (const file of files) {
+        if (!supported.test(file.name)) {
+          rejected.push(file.name);
+          continue;
+        }
+        const id = nextAttachmentId++;
+        const previewUrl = file.type.startsWith("image/") ? URL.createObjectURL(file) : null;
+        attachments.set(id, { file, previewUrl });
+      }
+      renderAttachments();
+      document.querySelector("#attachment-note").textContent = rejected.length
+        ? `Unsupported file type: ${rejected.join(", ")}. Use PDF, image, TXT, DOCX, CSV, or XLSX.`
+        : "Drop a PDF, image, TXT, DOCX, CSV, or XLSX here. Files are processed locally.";
+    }
+
+    function renderAttachments() {
+      attachmentList.replaceChildren();
+      for (const [id, attachment] of attachments) {
+        const row = document.createElement("div");
+        row.className = "attachment-row";
+        if (attachment.previewUrl) {
+          const preview = document.createElement("img");
+          preview.className = "attachment-preview";
+          preview.src = attachment.previewUrl;
+          preview.alt = "";
+          row.append(preview);
+        } else {
+          const badge = document.createElement("span");
+          badge.className = "attachment-type";
+          badge.textContent = attachment.file.name.split(".").pop().slice(0, 4).toUpperCase();
+          row.append(badge);
+        }
+
+        const info = document.createElement("div");
+        info.className = "attachment-info";
+        const name = document.createElement("div");
+        name.className = "attachment-name";
+        name.textContent = attachment.file.name;
+        name.title = attachment.file.name;
+        const size = document.createElement("div");
+        size.className = "attachment-size";
+        size.textContent = `${Math.max(1, Math.round(attachment.file.size / 1024))} KB`;
+        info.append(name, size);
+
+        const remove = document.createElement("button");
+        remove.className = "attachment-remove";
+        remove.type = "button";
+        remove.textContent = "x";
+        remove.setAttribute("aria-label", `Remove ${attachment.file.name}`);
+        remove.addEventListener("click", () => {
+          if (attachment.previewUrl) URL.revokeObjectURL(attachment.previewUrl);
+          attachments.delete(id);
+          renderAttachments();
+        });
+        row.append(info, remove);
+        attachmentList.append(row);
+      }
+    }
+
+    function clearAttachments() {
+      for (const attachment of attachments.values()) {
+        if (attachment.previewUrl) URL.revokeObjectURL(attachment.previewUrl);
+      }
+      attachments.clear();
+      fileInput.value = "";
+      renderAttachments();
+    }
+
+    queryInput.addEventListener("input", () => {
+      characterCount.textContent = `${queryInput.value.length} / 400`;
+    });
+
+    queryForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const query = queryInput.value.trim();
+      const attachedFiles = Array.from(attachments.values(), (attachment) => attachment.file);
+      if (!query && attachedFiles.length === 0) {
+        queryInput.focus();
+        return;
+      }
+
+      const submitButton = queryForm.querySelector('button[type="submit"]');
+      const originalButtonContent = submitButton.innerHTML;
+      submitButton.disabled = true;
+      submitButton.textContent = "Analyzing...";
+
+      try {
+        const formData = new FormData();
+        formData.append("query", query);
+        for (const file of attachedFiles) formData.append("files", file);
+
+        const response = await fetch("/api/analyze", { method: "POST", body: formData });
+        const responseText = await response.text();
+        let result;
+        try { result = JSON.parse(responseText); }
+        catch { throw new Error(`The server returned a non-JSON response (HTTP ${response.status}). Check the VS Code terminal for the Flask error.`); }
+        if (!response.ok) throw new Error(result.error || "The local app could not analyze this request.");
+
+        appendConversationTurn(query, result.answer, attachedFiles);
+        queryInput.value = "";
+        characterCount.textContent = "0 / 400";
+        clearAttachments();
+        queryInput.focus();
+      } catch (error) {
+        appendConversationTurn(
+          query,
+          `Analysis failed: ${error.message} Your question and files are still attached so you can retry.`,
+          attachedFiles
+        );
+      } finally {
+        submitButton.disabled = false;
+        submitButton.innerHTML = originalButtonContent;
+      }
+    });
+
+    document.querySelector("#attach-button").addEventListener("click", () => fileInput.click());
+
+    fileInput.addEventListener("change", () => {
+      addFiles(fileInput.files);
+      fileInput.value = "";
+    });
+
+    ["dragenter", "dragover"].forEach((eventName) => {
+      queryPanel.addEventListener(eventName, (event) => {
+        event.preventDefault();
+        queryPanel.classList.add("is-dragging");
+      });
+    });
+
+    ["dragleave", "drop"].forEach((eventName) => {
+      queryPanel.addEventListener(eventName, (event) => {
+        event.preventDefault();
+        if (eventName === "drop") addFiles(event.dataTransfer.files);
+        queryPanel.classList.remove("is-dragging");
+      });
+    });
+
+    document.addEventListener("dragover", (event) => event.preventDefault());
+    document.addEventListener("drop", (event) => event.preventDefault());
+
+    queryInput.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" && (event.ctrlKey || event.metaKey)) {
+        event.preventDefault();
+        queryForm.requestSubmit();
+      }
+    });
+
+    document.querySelector("#clear-button").addEventListener("click", () => {
+      queryInput.value = "";
+      characterCount.textContent = "0 / 400";
+      clearAttachments();
+      resultContent.classList.remove("visible");
+      resultContent.replaceChildren();
+      queryInput.focus();
+    });
+  </script>
+</body>
+</html>
